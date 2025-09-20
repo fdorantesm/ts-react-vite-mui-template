@@ -1,0 +1,13 @@
+{
+  "title": "Chat",
+  "placeholder": "Send a message...",
+  "welcomeTitle": "How can I help you today?",
+  "welcomeSubtitle": "I'm your personal amix, here to listen, support you and accompany you on your growth and wellness journey.",
+  "composer": {
+    "placeholder": "Type a message...",
+    "attachFile": "Attach file",
+    "attachImage": "Image",
+    "attachFiles": "Files",
+    "dragDropFiles": "Drag and drop files here or click to select"
+  }
+}

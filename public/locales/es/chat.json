@@ -1,0 +1,13 @@
+{
+  "title": "Chat",
+  "placeholder": "Envía un mensaje...",
+  "welcomeTitle": "¿En qué puedo ayudarte hoy?",
+  "welcomeSubtitle": "Soy tu amix personal, aquí para escucharte, apoyarte y acompañarte en tu journey de crecimiento y bienestar.",
+  "composer": {
+    "placeholder": "Escribe un mensaje...",
+    "attachFile": "Adjuntar archivo",
+    "attachImage": "Imagen",
+    "attachFiles": "Archivos",
+    "dragDropFiles": "Arrastra y suelta archivos aquí o haz clic para seleccionar"
+  }
+}
