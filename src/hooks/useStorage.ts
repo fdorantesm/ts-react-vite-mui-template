@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 type Serializer<T> = (value: T) => string;
 type Deserializer<T> = (value: string) => T;
@@ -8,22 +8,23 @@ type StorageHookOptions<T> = {
   deserializer?: Deserializer<T>;
 };
 
-type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 function isBrowser(): boolean {
-  return typeof window !== "undefined";
+  return typeof window !== 'undefined';
 }
 
 function createStorageHook(storage: StorageLike | undefined | null) {
   return function useStorageState<T>(
     key: string,
     initialValue: T | (() => T),
-    options: StorageHookOptions<T> = {},
+    options: StorageHookOptions<T> = {}
   ): [T, (value: T | ((prev: T) => T)) => void, () => void] {
     const { serializer = JSON.stringify, deserializer = JSON.parse } = options;
 
     const getInitialValue = useCallback((): T => {
-      const resolveInitial = (value: T | (() => T)) => (value instanceof Function ? value() : value);
+      const resolveInitial = (value: T | (() => T)) =>
+        value instanceof Function ? value() : value;
 
       if (!storage) {
         return resolveInitial(initialValue);
@@ -40,7 +41,7 @@ function createStorageHook(storage: StorageLike | undefined | null) {
       } catch {
         return resolveInitial(initialValue);
       }
-    }, [deserializer, initialValue, key, storage]);
+    }, [deserializer, initialValue, key]);
 
     const [state, setState] = useState<T>(getInitialValue);
 
@@ -63,21 +64,18 @@ function createStorageHook(storage: StorageLike | undefined | null) {
       }
 
       return undefined;
-    }, [key, serializer, state, storage]);
+    }, [key, serializer, state]);
 
-    const setValue = useCallback(
-      (value: T | ((prev: T) => T)) => {
-        setState((prev) => (value instanceof Function ? value(prev) : value));
-      },
-      [],
-    );
+    const setValue = useCallback((value: T | ((prev: T) => T)) => {
+      setState((prev) => (value instanceof Function ? value(prev) : value));
+    }, []);
 
     const remove = useCallback(() => {
       if (!storage) {
         return;
       }
       storage.removeItem(key);
-    }, [key, storage]);
+    }, [key]);
 
     return [state, setValue, remove];
   };
@@ -95,4 +93,3 @@ export const useLocalStorage = createStorageHook(localStorageLike);
  * Persists state to sessionStorage with JSON serialization by default.
  */
 export const useSessionStorage = createStorageHook(sessionStorageLike);
-

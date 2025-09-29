@@ -1,0 +1,74 @@
+// @ts-nocheck - experimental component
+
+import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
+import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
+import Avatar from '@mui/material/Avatar';
+import CardHeader from '@mui/material/CardHeader';
+import ListItemText from '@mui/material/ListItemText';
+
+import { formatCurrency } from 'src/utils';
+
+import { Scrollbar } from 'src/components/collections/scrollbar';
+import { ColorPreview } from 'src/components/collections/color-utils';
+
+// ----------------------------------------------------------------------
+
+export default function EcommerceLatestProducts({ title, subheader, list, ...other }) {
+  return (
+    <Card {...other}>
+      <CardHeader title={title} subheader={subheader} />
+
+      <Scrollbar>
+        <Stack spacing={3} sx={{ p: 3, minWidth: 360 }}>
+          {list.map((product) => (
+            <ProductItem key={product.id} product={product} />
+          ))}
+        </Stack>
+      </Scrollbar>
+    </Card>
+  );
+}
+
+// ----------------------------------------------------------------------
+
+function ProductItem({ product }) {
+  const { name, coverUrl, price, priceSale } = product;
+
+  return (
+    <Stack direction="row" spacing={2}>
+      <Avatar
+        variant="rounded"
+        alt={name}
+        src={coverUrl}
+        sx={{ width: 48, height: 48, flexShrink: 0 }}
+      />
+
+      <ListItemText
+        primary={<Link sx={{ color: 'text.primary', typography: 'subtitle2' }}>{name}</Link>}
+        secondary={
+          <>
+            {!!priceSale && (
+              <Box component="span" sx={{ textDecoration: 'line-through', mr: 0.5 }}>
+                {formatCurrency(priceSale)}
+              </Box>
+            )}
+
+            <Box component="span" sx={{ color: priceSale ? 'error.main' : 'text.secondary' }}>
+              {formatCurrency(price)}
+            </Box>
+          </>
+        }
+        primaryTypographyProps={{
+          noWrap: true,
+        }}
+        secondaryTypographyProps={{
+          mt: 0.5,
+        }}
+      />
+
+      <ColorPreview limit={3} colors={product.colors} />
+    </Stack>
+  );
+}

@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useState } from 'react';
 
 /**
  * Generic boolean flag handler; expand with domain-specific cases as needed.
@@ -6,9 +6,9 @@ import { useCallback, useState } from "react";
 export function useBoolean(initialState = false) {
   const [value, setValue] = useState(initialState);
 
-  const setTrue = useCallback(() => setValue(true), []);
-  const setFalse = useCallback(() => setValue(false), []);
+  const onTrue = useCallback(() => setValue(true), []);
+  const onFalse = useCallback(() => setValue(false), []);
   const toggle = useCallback(() => setValue((prev) => !prev), []);
 
-  return { value, setTrue, setFalse, toggle } as const;
+  return { value, onTrue, onFalse, toggle } as const;
 }

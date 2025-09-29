@@ -1,6 +1,55 @@
-# React + TypeScript + Vite
+# React + TypeScript + Vite + Material-UI Template
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This template provides a comprehensive setup for building modern React applications with TypeScript, Vite, and Material-UI components. It includes HMR (Hot Module Replacement), ESLint configuration, and a complete UI component library.
+
+## Quick Start
+
+### Prerequisites
+- [Bun](https://bun.sh/) (recommended) or Node.js 18+
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd ts-react-vite-mui-template
+
+# Install dependencies with bun
+bun install
+```
+
+### Development
+
+```bash
+# Start development server
+bun dev
+
+# Build for production
+bun run build
+
+# Preview production build
+bun run preview
+
+# Lint code
+bun run lint
+```
+
+## Features
+
+- ⚡ **Vite** - Fast build tool and development server
+- ⚛️ **React 19** - Latest React version with new features
+- 🎨 **Material-UI** - Complete UI component library
+- 📝 **TypeScript** - Type safety and better developer experience
+- 🔧 **ESLint** - Code linting and formatting
+- 🎯 **React Router** - Client-side routing
+- 📱 **Responsive Design** - Mobile-first approach
+- 🎨 **Theme System** - Customizable Material-UI themes
+- 📊 **Charts & Data Visualization** - Built-in chart components
+- 🖼️ **Image Components** - Optimized image handling
+- 📝 **Forms** - React Hook Form integration
+- 🗂️ **File Management** - File upload and management components
+
+## Vite Plugins
 
 Currently, two official plugins are available:
 
